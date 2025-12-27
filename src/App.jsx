@@ -6,7 +6,7 @@ import Navbar from './components/Navbar';
 import CartProvider from './CartContext';
 import './App.css';
 import ProductDetail from './pages/ProductDetail';
-import Checkout from './pages/CheckOut';
+import Checkout from './pages/Checkout';
 import PaymentSuccess from './pages/PaymentSuccess';
 
 export default function App() {
