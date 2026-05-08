@@ -1,6 +1,7 @@
+// src/components/SidePanel.jsx
 import React from "react";
 
-export default function SidePanel({ filters, setFilters }) {
+export default function SidePanel({ filters, setFilters, isOpen, onClose }) {
   const handleCategoryChange = (e) => {
     setFilters((prev) => ({ ...prev, category: e.target.value }));
   };
@@ -13,102 +14,145 @@ export default function SidePanel({ filters, setFilters }) {
     setFilters((prev) => ({ ...prev, sort: e.target.value }));
   };
 
+  const handleReset = () => {
+    setFilters({
+      category: "all",
+      price: 1000,
+      sort: "",
+      search: filters.search,
+    });
+  };
+
   return (
-    <aside className="side-panel">
-      <h2>Filters</h2>
-
-      {/* Category */}
-      <div className="filter-group">
-        <h3>Category</h3>
-        <label>
-          <input
-            type="radio"
-            name="category"
-            value="all"
-            checked={filters.category === "all"}
-            onChange={handleCategoryChange}
-          />
-          All
-        </label>
-        <label>
-          <input
-            type="radio"
-            name="category"
-            value="men"
-            checked={filters.category === "men"}
-            onChange={handleCategoryChange}
-          />
-          Men
-        </label>
-        <label>
-          <input
-            type="radio"
-            name="category"
-            value="women"
-            checked={filters.category === "women"}
-            onChange={handleCategoryChange}
-          />
-          Women
-        </label>
-        <label>
-          <input
-            type="radio"
-            name="category"
-            value="accessories"
-            checked={filters.category === "accessories"}
-            onChange={handleCategoryChange}
-          />
-          Accessories
-        </label>
-      </div>
-
-      {/* Price */}
-      <div className="filter-group">
-        <h3>Price (max)</h3>
-        <input
-          type="range"
-          min="0"
-          max="1000"
-          value={filters.price}
-          onChange={handlePriceChange}
+    <>
+      {/* Backdrop for mobile */}
+      {isOpen && (
+        <div
+          onClick={onClose}
+          style={{
+            position: "fixed",
+            inset: 0,
+            background: "rgba(26,24,20,0.4)",
+            zIndex: 199,
+            backdropFilter: "blur(2px)",
+          }}
         />
-        <span>${filters.price}</span>
-      </div>
+      )}
 
-      {/* Sort */}
-      <div className="filter-group">
-        <h3>Sort</h3>
-        <label>
-          <input
-            type="radio"
-            name="sort"
-            value="price"
-            checked={filters.sort === "price"}
-            onChange={handleSortChange}
-          />
-          Price (Low → High)
-        </label>
-        <label>
-          <input
-            type="radio"
-            name="sort"
-            value="newest"
-            checked={filters.sort === "newest"}
-            onChange={handleSortChange}
-          />
-          Newest
-        </label>
-        <label>
-          <input
-            type="radio"
-            name="sort"
-            value=""
-            checked={filters.sort === ""}
-            onChange={handleSortChange}
-          />
-          None
-        </label>
-      </div>
-    </aside>
+      <aside className={`side-bar${isOpen ? " open" : ""}`}>
+        {/* Header */}
+        <div
+          style={{
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "space-between",
+          }}
+        >
+          <h2>Filters</h2>
+          <button
+            onClick={handleReset}
+            style={{
+              background: "none",
+              border: "none",
+              fontSize: "12px",
+              fontWeight: 600,
+              color: "var(--clr-ink-3)",
+              cursor: "pointer",
+              padding: "4px 8px",
+              borderRadius: "var(--radius-sm)",
+              fontFamily: "var(--font-body)",
+              transition: "color 200ms",
+            }}
+            onMouseOver={(e) => (e.target.style.color = "var(--clr-ink)")}
+            onMouseOut={(e) => (e.target.style.color = "var(--clr-ink-3)")}
+          >
+            Reset
+          </button>
+        </div>
+
+        {/* Category */}
+        <div className="filter-group">
+          <h3>Category</h3>
+          {[
+            { value: "all", label: "All" },
+            { value: "men", label: "Men" },
+            { value: "women", label: "Women" },
+            { value: "accessories", label: "Accessories" },
+          ].map(({ value, label }) => (
+            <label key={value}>
+              <input
+                type="radio"
+                name="category"
+                value={value}
+                checked={filters.category === value}
+                onChange={handleCategoryChange}
+              />
+              {label}
+            </label>
+          ))}
+        </div>
+
+        {/* Price */}
+        <div className="filter-group">
+          <h3>Price (max)</h3>
+          <div className="price-range-wrapper">
+            <div className="price-range-labels">
+              <span className="price-range-value">${filters.price}</span>
+              <span className="price-range-max">of $1000</span>
+            </div>
+            <input
+              type="range"
+              min="0"
+              max="1000"
+              step="10"
+              value={filters.price}
+              onChange={handlePriceChange}
+            />
+          </div>
+        </div>
+
+        {/* Sort */}
+        <div className="filter-group">
+          <h3>Sort</h3>
+          {[
+            { value: "price", label: "Price (Low → High)" },
+            { value: "newest", label: "Newest" },
+            { value: "", label: "None" },
+          ].map(({ value, label }) => (
+            <label key={label}>
+              <input
+                type="radio"
+                name="sort"
+                value={value}
+                checked={filters.sort === value}
+                onChange={handleSortChange}
+              />
+              {label}
+            </label>
+          ))}
+        </div>
+
+        {/* Mobile close */}
+        <button
+          onClick={onClose}
+          style={{
+            marginTop: "auto",
+            padding: "14px",
+            background: "var(--clr-ink)",
+            color: "#fff",
+            border: "none",
+            borderRadius: "var(--radius-md)",
+            fontFamily: "var(--font-body)",
+            fontSize: "15px",
+            fontWeight: 600,
+            cursor: "pointer",
+            display: "none",
+          }}
+          className="sidebar-apply-btn"
+        >
+          Apply Filters
+        </button>
+      </aside>
+    </>
   );
 }

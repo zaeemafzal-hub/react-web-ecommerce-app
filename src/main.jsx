@@ -1,15 +1,14 @@
-import { StrictMode } from 'react';
-import { createRoot } from 'react-dom/client';
-import './index.css';
-import App from './App.jsx';
-import CartProvider from './CartContext.jsx';
+// src/main.jsx
+import { StrictMode } from "react";
+import { createRoot } from "react-dom/client";
 import { BrowserRouter } from "react-router-dom";
-createRoot(document.getElementById('root')).render(
-  <CartProvider>
-    <StrictMode>
-      <BrowserRouter>
+import "./index.css";
+import App from "./App.jsx";
+
+createRoot(document.getElementById("root")).render(
+  <StrictMode>
+    <BrowserRouter>
       <App />
-      </BrowserRouter>
-    </StrictMode>
-  </CartProvider>
+    </BrowserRouter>
+  </StrictMode>,
 );
